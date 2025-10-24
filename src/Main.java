@@ -1,30 +1,22 @@
+package tn.esprit.gestionzoo.main;
+
+import tn.esprit.gestionzoo.entities.Animal;
+import tn.esprit.gestionzoo.entities.Zoo;
+
 public class Main {
     public static void main(String[] args) {
-        Zoo zoo = new Zoo("SafariLand", 3);
+        Zoo zoo = new Zoo("EspritZoo", "Ariana", 3);
 
-        // Ajout d'animaux
-        zoo.ajouterAnimal(new Animal("Simba", "Lion"));
-        zoo.ajouterAnimal(new Animal("Nemo", "Poisson"));
-        zoo.ajouterAnimal(new Animal("Bella", "Girafe"));
+        Animal lion = new Animal("Simba", "Lion", 5);
+        Animal tigre = new Animal("Shere Khan", "Tigre", 7);
+        Animal singe = new Animal("George", "Singe", 2);
+        Animal elephant = new Animal("Dumbo", "Éléphant", 10);
 
-        // Tentative d’ajouter un animal de plus que la capacité
-        zoo.ajouterAnimal(new Animal("Toto", "Singe"));
+        zoo.addAnimal(lion);
+        zoo.addAnimal(tigre);
+        zoo.addAnimal(singe);
+        zoo.addAnimal(elephant); // devrait afficher que le zoo est plein
 
-        // Affichage des animaux
         zoo.afficherAnimaux();
-
-        // Recherche d’un animal
-        Animal trouve = zoo.chercherAnimal("Nemo");
-        if (trouve != null) {
-            System.out.println("✅ Animal trouvé : " + trouve);
-        } else {
-            System.out.println("❌ Animal non trouvé !");
-        }
-
-        // Recherche d’un animal inexistant
-        Animal introuvable = zoo.chercherAnimal("Rex");
-        if (introuvable == null) {
-            System.out.println("❌ Rex n'est pas dans le zoo.");
-        }
     }
 }
