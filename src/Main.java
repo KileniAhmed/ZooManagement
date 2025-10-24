@@ -1,25 +1,30 @@
 public class Main {
     public static void main(String[] args) {
+        Zoo zoo = new Zoo("SafariLand", 3);
 
-        Animal dragon = new Animal("Légendaire", "Dragon", 100, true);
-        Animal elephant = new Animal("Éléphantidé", "Éléphant", 12, true);
-        Animal crocodile = new Animal("Reptile", "Crocodile", 8, false);
+        // Ajout d'animaux
+        zoo.ajouterAnimal(new Animal("Simba", "Lion"));
+        zoo.ajouterAnimal(new Animal("Nemo", "Poisson"));
+        zoo.ajouterAnimal(new Animal("Bella", "Girafe"));
 
-        System.out.println(" Liste des animaux ");
-        dragon.displayAnimal();
-        elephant.displayAnimal();
-        crocodile.displayAnimal();
+        // Tentative d’ajouter un animal de plus que la capacité
+        zoo.ajouterAnimal(new Animal("Toto", "Singe"));
 
-        System.out.println();
+        // Affichage des animaux
+        zoo.afficherAnimaux();
 
-        Zoo myZoo = new Zoo("My Amazing Zoo", "Tunis", 25);
+        // Recherche d’un animal
+        Animal trouve = zoo.chercherAnimal("Nemo");
+        if (trouve != null) {
+            System.out.println("✅ Animal trouvé : " + trouve);
+        } else {
+            System.out.println("❌ Animal non trouvé !");
+        }
 
-        System.out.println(" Informations du zoo ");
-        myZoo.displayZoo();
-
-        System.out.println();
-        System.out.println(" Test ");
-        System.out.println(myZoo);
-        System.out.println(dragon);
+        // Recherche d’un animal inexistant
+        Animal introuvable = zoo.chercherAnimal("Rex");
+        if (introuvable == null) {
+            System.out.println("❌ Rex n'est pas dans le zoo.");
+        }
     }
 }

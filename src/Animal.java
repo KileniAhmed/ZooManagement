@@ -1,27 +1,22 @@
 public class Animal {
-    String family;
-    String name;
-    int age;
-    boolean isMammal;
-    public Animal() {
+    private String nom;
+    private String espece;
+
+    public Animal(String nom, String espece) {
+        this.nom = nom;
+        this.espece = espece;
     }
 
-    public Animal(String family, String name, int age, boolean isMammal) {
-        this.family = family;
-        this.name = name;
-        this.age = age;
-        this.isMammal = isMammal;
+    public String getNom() {
+        return nom;
     }
-    public void displayAnimal() {
-        System.out.println("Animal: " + name + ", Famille: " + family + ", Âge: " + age + ", Mammifère: " + isMammal);
+
+    public String getEspece() {
+        return espece;
     }
+
     @Override
     public String toString() {
-        return "Animal{" +
-                "family='" + family + '\'' +
-                ", name='" + name + '\'' +
-                ", age=" + age +
-                ", isMammal=" + isMammal +
-                '}';
+        return nom + " (" + espece + ")";
     }
 }
